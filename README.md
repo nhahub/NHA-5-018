@@ -55,8 +55,9 @@ NHA-5-018/
 │   ├── 03_gold_model.ipynb           # Dimension/fact modeling for reporting
 │   └── silver_data_profiling.ipynb   # Source profiling and data-quality checks
 ├── docs/
-│   └── Healthcare_Data_Pipeline_Project_Documentation.pdf  # Full project documentation
-├── images/                            # Dashboard screenshots, data model & star diagrams
+│   ├── Healthcare_Data_Pipeline_Project_Documentation.pdf  # Full project documentation
+│   └── Healthcare_Data_Pipeline_Project_Presentation.pdf   # Project presentation slides
+├── images/                            # Infographic, dashboard screenshots, data model & star diagrams
 └── README.md
 ```
 
@@ -75,6 +76,13 @@ NHA-5-018/
 Full project documentation — including planning and management, literature review,
 requirements gathering, the final project report, and system analysis & design — is
 available in [`docs/Healthcare_Data_Pipeline_Project_Documentation.pdf`](docs/Healthcare_Data_Pipeline_Project_Documentation.pdf).
+
+The project presentation slides are available in
+[`docs/Healthcare_Data_Pipeline_Project_Presentation.pdf`](docs/Healthcare_Data_Pipeline_Project_Presentation.pdf).
+
+### Project Infographic
+
+![Project Infographic](images/project_infographic.jpg)
 
 | Page | Screenshot |
 |------|------------|
