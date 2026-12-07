@@ -106,25 +106,25 @@ The screenshots below show our final report. The original higher-resolution expo
 
 Total billed value, recorded payments, visit types and department contribution.
 
-[![Hospital revenue overview](images/dashboard_page_1_overview.jpg)](images/dashboard_page_1_overview.jpg)
+[![Hospital revenue overview](images/dashboard_page_1_overview.png)](images/dashboard_page_1_overview.png)
 
 ### 2. Revenue Cycle
 
 Denied claims, appeal outcomes and cases that remain unresolved.
 
-[![Revenue cycle report](images/dashboard_page_2_revenue_cycle.jpg)](images/dashboard_page_2_revenue_cycle.jpg)
+[![Revenue cycle report](images/dashboard_page_2_revenue_cycle.png)](images/dashboard_page_2_revenue_cycle.png)
 
 ### 3. Departments
 
 Department bill values, visit counts and differences in clinical charges.
 
-[![Department report](images/dashboard_page_3_departments.jpg)](images/dashboard_page_3_departments.jpg)
+[![Department report](images/dashboard_page_3_departments.png)](images/dashboard_page_3_departments.png)
 
 ### 4. Action Plan
 
 Cases to review, denial reasons and possible follow-up actions.
 
-[![Action plan report](images/dashboard_page_4_action_plan.jpg)](images/dashboard_page_4_action_plan.jpg)
+[![Action plan report](images/dashboard_page_4_action_plan.png)](images/dashboard_page_4_action_plan.png)
 
 ### Key figures from our analysis
 
