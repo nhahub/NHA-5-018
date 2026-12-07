@@ -1,116 +1,187 @@
+<div align="center">
+
 # Healthcare Data Pipeline Project
 
-**Digital Egypt Pioneers Initiative (DEPI) — Data Engineering Final Project**
+### From hospital CSV data to a clear Power BI report
 
-An end-to-end hospital analytics pipeline that turns nine synthetic CA Hospital CSV files
-(93 columns, ~70,000 bills) into a medallion data warehouse on Databricks and a four-page
-Power BI report. The project answers two business questions:
+**Digital Egypt Pioneers Initiative (DEPI) · Data Engineering · Round 5**  
+**Team 4 · Group Code: ALX AIS5 G1**  
+**Instructor: Mohamed Hamed**
 
-1. **Where do denied insurance claims remain unresolved?** (revenue-cycle follow-up)
-2. **Which departments contribute the largest billed amounts?** (department billing)
+[Documentation](docs/Healthcare_Data_Pipeline_Project_Documentation.pdf) · [Presentation](docs/Healthcare_Data_Pipeline_Project_Presentation.pdf) · [Pipeline notebooks](src/) · [Dashboards](#power-bi-report)
 
-> ⚠️ This is an educational project using **synthetic data**. It does not support patient
-> treatment or real hospital financial decisions. Billed value, recorded paid value, and
-> appeal outcomes have different meanings — department billing is not profit.
+</div>
 
-## 📊 Dataset
+![Hospital Data project infographic — Team 4](images/project_infographic.png)
 
-The nine source CSV files come from the [CA Hospital Dataset (Q1 2025)](https://www.kaggle.com/datasets/rajkumarpadmanabhan/ca-hospital-dataset-q1-2025/data)
-by Rajkumar Padmanabhan, available on Kaggle.
+## Project overview
 
-## 🏗️ Architecture
+We turn **nine CA Hospital CSV files**, with **93 columns** and **70,000 bills**, into reporting tables on Databricks and a **four-page Power BI report**.
 
-This project is built on the **Medallion Architecture** (Bronze → Silver → Gold) implemented
-on **Databricks** using a **Data Lakehouse** paradigm. The lakehouse combines the scalability
-and low-cost storage of a data lake with the ACID transactions, schema enforcement, and
-governance of a data warehouse — all on top of Delta Lake tables managed by Unity Catalog.
+Our two main questions are:
 
-Each medallion tier plays a distinct role in the lakehouse:
+1. **Which denied insurance claims need follow-up?** We examine denials, reasons and appeal outcomes.
+2. **Which departments produce the largest billed amounts?** We compare visits, bill values and clinical charges.
 
-- 🥉 **Bronze (raw layer):** landing zone where the nine CSV files are ingested as-is with
-  schema enforcement — preserving a faithful, immutable copy of the source data.
-- 🥈 **Silver (cleansed layer):** validated, deduplicated, and typed datasets produced by
-  PySpark transformations and data-quality checks, ready for analysis.
-- 🥇 **Gold (curated layer):** business-ready star-schema models aggregated for reporting,
-  consumed directly by Power BI.
+The input is nine source files. The output is a repeatable data pipeline, 13 Gold tables, four report pages and project documentation. Note that the four report pages do not map one-to-one to four database tables.
 
-Because everything lives in a single lakehouse, raw files, curated tables, and reporting
-models share one governed environment — no separate data warehouse or ETL tooling required.
+> This is a synthetic educational dataset. Billed amounts, recorded payments and appeal outcomes are distinct measures: department billing does not equal profit, and an approved appeal does not by itself confirm cash received.
 
-- **Platform:** Databricks Free Edition, PySpark, Delta Lake tables, Unity Catalog
-- **Bronze:** schema-enforced raw ingestion of all nine source tables (string types)
-- **Silver:** type casts (dates, numerics), cleaning, and quality checks per table
-- **Gold:** 13 reporting tables — a billing star with seven dimensions, four clinical
-  detail tables, a procedure lookup, and one shared calendar (`dim_date`)
-- **Reporting:** Power BI with four pages — Overview, Revenue Cycle, Departments, Action Plan
-- **Orchestration:** Databricks Workflows (see `images/job_run.png` for run evidence)
+## Team 4
 
-## 📁 Repository Structure
+| Team member | Role and contributions |
+|---|---|
+| **Ahmed Atef** | Team leader; meetings and follow-up, dataset comparison, dashboard design and Power BI report |
+| **Moataz Alaa** | Architecture and roadmap, Bronze and Silver pipelines, Git collaboration and Workflow setup |
+| **Youssef Mahmoud** | Requirements and documentation, Gold model and Power BI handoff files |
+| **Mohamed Mounir** | Cloud storage and workspace setup, data-source explanation |
+| **Ahmed Yakout** | Review and presentation support |
 
-```
+The roles and contributions above reflect each team member's work on the project.
+
+## Dataset
+
+Source: [CA Hospital Dataset — Q1 2025](https://www.kaggle.com/datasets/rajkumarpadmanabhan/ca-hospital-dataset-q1-2025/data), by **Rajkumar Padmanabhan** on Kaggle.
+
+| Source file | What it contains |
+|---|---|
+| `patients` | Patient information |
+| `providers` | Providers and specialties |
+| `encounters` | Visits, departments and visit types |
+| `diagnoses` | Diagnoses linked to visits |
+| `procedures` | Procedures and their charges |
+| `medications` | Medication lines and charges |
+| `lab_tests` | Tests, results and status |
+| `claims_and_billing` | Bills, recorded payments and insurance claims |
+| `denials` | Denial reasons, appeals and outcomes |
+
+## Architecture and workflow
+
+**CSV files → Bronze → Silver → Gold → Power BI**
+
+The project uses a Databricks lakehouse with PySpark, Delta Lake and Unity Catalog. A Databricks Workflow runs the three pipeline notebooks in order.
+
+| Layer | What our implementation does | Output |
+|---|---|---|
+| **Bronze** | Reads the nine CSV files using explicit string schemas and preserves their source values | Nine raw Delta tables |
+| **Silver** | Reads Bronze tables, casts dates and numeric fields, and applies selected cleaning rules | Nine typed Delta tables |
+| **Gold** | Combines billing context and prepares dimensions and separate clinical detail | 13 reporting tables |
+| **Power BI** | Uses relationships and DAX measures to answer the business questions | Four report pages |
+
+Our notebooks overwrite their output tables on each run. Bronze serves as a raw reference layer, so overwriting it does not compromise an immutable backup. Additional exploratory checks are in `silver_data_profiling.ipynb`.
+
+### Saved Workflow run
+
+![Databricks Workflow — saved successful run](images/job_run.png)
+
+The saved screenshot shows a successful manual run on **5 December 2026**, with three tasks and a total duration of **2 minutes 30 seconds**. It is execution evidence for that run, not a performance benchmark or proof of a schedule.
+
+## Gold model: a billing star with supporting detail
+
+![Main billing star](images/billing_star_image_2.png)
+
+`fact_billing` contains **one row per bill**. Its seven dimensions describe the patient, provider, department, payer, diagnosis, denial reason and date.
+
+Four separate clinical detail tables preserve diagnosis, procedure, medication and lab-test records. `dim_procedure` supplies the procedure lookup. Together: **8 core billing tables + 5 supporting tables = 13 Gold tables**.
+
+- Calculate billed totals from `fact_billing` to avoid counting one bill again for every medication or procedure.
+- Use shared dimensions to filter the tables; the intended reporting contract avoids direct fact-to-fact relationships.
+- Use one `dim_date` calendar with different date roles. Visit date is the normal active role; claim, denial and appeal dates require the appropriate measures.
+- Clinical line records remain detail records; they are not aggregated summaries.
+
+<details>
+<summary><strong>View the full 13-table model and bilingual schema</strong></summary>
+
+![Full Gold model](images/data_model_v2_image_1.svg)
+
+![Bilingual Gold schema](images/data_model_v2_image_2.svg)
+
+</details>
+
+## Power BI report
+
+The screenshots below show our final report. The original higher-resolution exports are included where available; they preserve the report's actual labels and values.
+
+### 1. Overview
+
+Total billed value, recorded payments, visit types and department contribution.
+
+[![Hospital revenue overview](images/dashboard_page_1_overview.jpg)](images/dashboard_page_1_overview.jpg)
+
+### 2. Revenue Cycle
+
+Denied claims, appeal outcomes and cases that remain unresolved.
+
+[![Revenue cycle report](images/dashboard_page_2_revenue_cycle.jpg)](images/dashboard_page_2_revenue_cycle.jpg)
+
+### 3. Departments
+
+Department bill values, visit counts and differences in clinical charges.
+
+[![Department report](images/dashboard_page_3_departments.jpg)](images/dashboard_page_3_departments.jpg)
+
+### 4. Action Plan
+
+Cases to review, denial reasons and possible follow-up actions.
+
+[![Action plan report](images/dashboard_page_4_action_plan.jpg)](images/dashboard_page_4_action_plan.jpg)
+
+### Key figures from our analysis
+
+| Measure | Value |
+|---|---:|
+| Bills | 70,000 |
+| Billed amount | $112.90 million |
+| Recorded paid amount | $72.85 million |
+| Denied amount | $9.65 million |
+| Insurance claims denied | 5,998 of 59,638 — about 10.06% |
+| Top three departments' share of billed value | 43.89% |
+
+Self-pay bills are excluded from the insurance-denial denominator. Some report labels use "revenue" or "recovered"; interpret them using the billed-value and appeal-outcome definitions above. The screenshots preserve the delivered report, including its existing labels.
+
+## Documentation and presentation
+
+Click a cover to open its PDF.
+
+| Complete project documentation | Project presentation |
+|:---:|:---:|
+| [![Documentation cover](images/documentation_preview.png)](docs/Healthcare_Data_Pipeline_Project_Documentation.pdf) | [![Presentation cover](images/presentation_preview.png)](docs/Healthcare_Data_Pipeline_Project_Presentation.pdf) |
+| [Open the full documentation](docs/Healthcare_Data_Pipeline_Project_Documentation.pdf) | [Open the presentation](docs/Healthcare_Data_Pipeline_Project_Presentation.pdf) |
+
+The documentation PDF combines **Project Planning and Management**, **Literature Review**, **Requirements Gathering**, **Final Project Report**, and **System Analysis and Design**.
+
+Additional files: [Planning](docs/01_Project_Planning_and_Management.pdf) · [Literature review](docs/02_Literature_Review.pdf) · [Requirements](docs/03_Requirements_Gathering.pdf) · [Project proposal](docs/Project%20Proposal%20Group%204.docx).
+
+## Repository structure
+
+```text
 NHA-5-018/
 ├── src/
-│   ├── 01_bronze_ingest.ipynb        # Raw CSV ingestion into Delta bronze tables
-│   ├── 02_silver_transform.ipynb     # Cleansing, casting, and silver transforms
-│   ├── 03_gold_model.ipynb           # Dimension/fact modeling for reporting
-│   └── silver_data_profiling.ipynb   # Source profiling and data-quality checks
-├── docs/
-│   ├── Healthcare_Data_Pipeline_Project_Documentation.pdf  # Full project documentation
-│   └── Healthcare_Data_Pipeline_Project_Presentation.pdf   # Project presentation slides
-├── images/                            # Infographic, dashboard screenshots, data model & star diagrams
+│   ├── 01_bronze_ingest.ipynb
+│   ├── 02_silver_transform.ipynb
+│   ├── 03_gold_model.ipynb
+│   └── silver_data_profiling.ipynb
+├── docs/                 # Documentation, presentation and supporting documents
+├── images/               # Infographic, report screenshots, diagrams and previews
 └── README.md
 ```
 
-## 🚀 Getting Started
+## Getting started
 
-1. Download the [CA Hospital Dataset (Q1 2025)](https://www.kaggle.com/datasets/rajkumarpadmanabhan/ca-hospital-dataset-q1-2025/data)
-   and upload the nine CSVs to a Databricks volume
-   (`/Volumes/ca_hospital_data/default/ca_hospital_dataset`).
-2. Run the notebooks in order: `01_bronze_ingest` → `02_silver_transform` → `03_gold_model`.
-3. Profile data quality with `silver_data_profiling.ipynb` as needed.
-4. Connect Power BI to the Gold schema and open the four report pages
-   (screenshots in `images/`).
+1. Download the source dataset and upload the nine CSV files to `/Volumes/ca_hospital_data/default/ca_hospital_dataset`.
+2. Review the notebook catalog/schema settings and write behavior before running. Our Gold notebook targets `ca_hospital_data.gold`.
+3. Run `01_bronze_ingest` → `02_silver_transform` → `03_gold_model`, after confirming source-column compatibility.
+4. Run the separate profiling notebook for its additional checks.
+5. Connect Power BI to the selected Gold schema, configure the required relationships and measures, and refresh the report.
 
-## 📄 Documentation
+## Technology stack
 
-Full project documentation — including planning and management, literature review,
-requirements gathering, the final project report, and system analysis & design — is
-available in [`docs/Healthcare_Data_Pipeline_Project_Documentation.pdf`](docs/Healthcare_Data_Pipeline_Project_Documentation.pdf).
+**Databricks Free Edition · Python · PySpark · Delta Lake · Unity Catalog · Databricks Workflows · Power BI · DAX · GitHub**
 
-The project presentation slides are available in
-[`docs/Healthcare_Data_Pipeline_Project_Presentation.pdf`](docs/Healthcare_Data_Pipeline_Project_Presentation.pdf).
+## Acknowledgements
 
-### Project Infographic
-
-![Project Infographic](images/project_infographic.jpg)
-
-| Page | Screenshot |
-|------|------------|
-| Overview | `images/dashboard_page_1_overview.jpg` |
-| Revenue Cycle | `images/dashboard_page_2_revenue_cycle.jpg` |
-| Departments | `images/dashboard_page_3_departments.jpg` |
-| Action Plan | `images/dashboard_page_4_action_plan.jpg` |
-
-## 👥 Team
-
-| Member | Role / Contributions |
-|--------|----------------------|
-| **Ahmed Atef** | Team Leader — meetings, follow-up, dataset comparison, dashboard design, Power BI report |
-| **Moataz Alaa** | Architecture, roadmap, Bronze & Silver pipelines, Git collaboration, Workflow setup |
-| **Youssef Mahmoud** | Requirements, documentation, Gold model, Power BI handoff files |
-| **Mohamed Mounir** | Cloud storage and workspace setup, data-source explanation |
-| **Ahmed Yakout** | Team member — review and presentation support |
-
-## 🙏 Acknowledgements
-
-- **[Digital Egypt Pioneers Initiative (DEPI)](https://depi.gov.eg/)** — for providing the
-  Data Engineering track, training, and platform through which this final project was delivered.
-- **Mohamed Hamed** — our instructor, for his guidance, feedback, and support throughout the
-  project, from initial technical direction to the final review.
-- **The team members** — Ahmed Atef, Moataz Alaa, Youssef Mahmoud, Mohamed Mounir, and
-  Ahmed Yakout — for their collaboration and contributions across planning, data engineering,
-  modeling, documentation, and reporting.
+Thank you to **DEPI** for the Data Engineering training, **Mohamed Hamed** for guidance and project feedback, and all five team members for their collaboration.
 
 ---
 
-*DEPI · Data Engineering Final Project · Instructor: Mohamed Hamed*
+**DEPI · Data Engineering · Team 4 · ALX AIS5 G1**

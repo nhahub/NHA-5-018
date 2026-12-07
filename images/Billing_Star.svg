@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080"><rect width="1920" height="1080" fill="#F4F7F8"/>
+<text x="93.60000767716599" y="122.08000000000001" font-family="Arial,sans-serif" font-size="64.0" font-weight="bold" fill="#102A3A">The billing star has seven dimensions</text>
+<rect x="93.60000767716599" y="177.12" width="93.60000767716599" height="7.92" fill="#0F8B8D"/>
+<text x="93.60000767716599" y="1047.68" font-family="Arial,sans-serif" font-size="20.0" font-weight="normal" fill="#526873">4 Gold and model  |  Youssef Mahmoud</text>
+<text x="1735.2001423228462" y="1047.04" font-family="Arial,sans-serif" font-size="22.0" font-weight="bold" fill="#0F8B8D">34</text>
+<line x1="960.480078779534" y1="547.1999999999999" x2="345.600028346459" y2="324.0" stroke="#9AB8C0" stroke-width="3"/>
+<line x1="960.480078779534" y1="547.1999999999999" x2="950.4000779527623" y2="295.19984251968503" stroke="#9AB8C0" stroke-width="3"/>
+<line x1="960.480078779534" y1="547.1999999999999" x2="1555.1999700787378" y2="324.0" stroke="#9AB8C0" stroke-width="3"/>
+<line x1="960.480078779534" y1="547.1999999999999" x2="345.600028346459" y2="568.7998425196851" stroke="#9AB8C0" stroke-width="3"/>
+<line x1="960.480078779534" y1="547.1999999999999" x2="1555.1999700787378" y2="568.7998425196851" stroke="#9AB8C0" stroke-width="3"/>
+<line x1="960.480078779534" y1="547.1999999999999" x2="345.600028346459" y2="813.5999999999999" stroke="#9AB8C0" stroke-width="3"/>
+<line x1="960.480078779534" y1="547.1999999999999" x2="1555.1999700787378" y2="813.5999999999999" stroke="#9AB8C0" stroke-width="3"/>
+<rect x="115.20000944881967" y="266.4" width="460.8000377952787" height="122.39999999999999" fill="#DBEDEE"/>
+<text x="132.48001086614263" y="323.36" font-family="Arial,sans-serif" font-size="38.0" font-weight="bold" fill="#102A3A">dim_patient</text>
+<rect x="720.000059055123" y="237.6" width="460.8000377952787" height="122.39999999999999" fill="#DBEDEE"/>
+<text x="737.2800604724459" y="294.56" font-family="Arial,sans-serif" font-size="38.0" font-weight="bold" fill="#102A3A">dim_provider</text>
+<rect x="1324.8001086614263" y="266.4" width="460.8000377952787" height="122.39999999999999" fill="#DBEDEE"/>
+<text x="1342.0799525984214" y="323.36" font-family="Arial,sans-serif" font-size="38.0" font-weight="bold" fill="#102A3A">dim_department</text>
+<rect x="115.20000944881967" y="511.2" width="460.8000377952787" height="122.39999999999999" fill="#DBEDEE"/>
+<text x="132.48001086614263" y="568.1600000000001" font-family="Arial,sans-serif" font-size="38.0" font-weight="bold" fill="#102A3A">dim_payer</text>
+<rect x="1324.8001086614263" y="511.2" width="460.8000377952787" height="122.39999999999999" fill="#DBEDEE"/>
+<text x="1342.0799525984214" y="568.1600000000001" font-family="Arial,sans-serif" font-size="38.0" font-weight="bold" fill="#102A3A">dim_diagnosis</text>
+<rect x="115.20000944881967" y="756.0" width="460.8000377952787" height="122.39999999999999" fill="#DBEDEE"/>
+<text x="132.48001086614263" y="812.96" font-family="Arial,sans-serif" font-size="38.0" font-weight="bold" fill="#102A3A">dim_denial_reason</text>
+<rect x="1324.8001086614263" y="756.0" width="460.8000377952787" height="122.39999999999999" fill="#DBEDEE"/>
+<text x="1342.0799525984214" y="812.96" font-family="Arial,sans-serif" font-size="38.0" font-weight="bold" fill="#102A3A">dim_date</text>
+<rect x="720.000059055123" y="482.4" width="482.4000395669324" height="129.6" fill="#071B2E"/>
+<text x="737.2800604724459" y="555.04" font-family="Arial,sans-serif" font-size="52.0" font-weight="bold" fill="#FFFFFF">fact_billing</text>
+<text x="648.0000531496106" y="825.12" font-family="Arial,sans-serif" font-size="36.0" font-weight="normal" fill="#526873">1 dimension key → many bills</text>
+</svg>
